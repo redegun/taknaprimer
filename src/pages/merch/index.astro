@@ -31,7 +31,7 @@ const sizes = new Map(await Promise.all(MERCH.map(async (m) => [m.id, await imag
         {MERCH.map((m, mi) => (
           <article class="merch-card flex flex-col overflow-hidden rounded-xl2 bg-white ring-1 ring-ink/5" data-group={m.group} data-reveal>
             <a href={u(`/merch/${m.id}/`)} class="group relative block aspect-[4/5] overflow-hidden bg-paper-2">
-              <img src={uv(m.images[0])} alt={m.title} width={sizes.get(m.id)?.[0]} height={sizes.get(m.id)?.[1]} loading={mi < 3 ? 'eager' : 'lazy'} fetchpriority={mi === 0 ? 'high' : undefined} decoding="async" class="merch-main h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              <img src={uv(m.images[0])} alt={m.title} width={sizes.get(m.id)?.[0]} height={sizes.get(m.id)?.[1]} loading={mi === 0 ? 'eager' : 'lazy'} fetchpriority={mi === 0 ? 'high' : undefined} decoding="async" class="merch-main h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
               {m.handmade && <span class="absolute left-3 top-3 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">ручная работа</span>}
             </a>
             {m.images.length > 1 && (
