@@ -20,7 +20,7 @@ const tags = TAGS.filter((t) => used.has(t));
       </div>
 
       <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" id="grid">
-        {all.map((c) => <CaseCard entry={c} />)}
+        {all.map((c, i) => <CaseCard entry={c} load={i < 2 ? 'high' : i < 3 ? 'eager' : 'lazy'} />)}
       </div>
       <p id="empty" class="mt-10 hidden text-muted">Пока в этом разделе пусто — такие работы появятся позже.</p>
     </div>

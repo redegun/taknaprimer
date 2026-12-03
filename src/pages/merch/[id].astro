@@ -4,12 +4,14 @@ import MerchForm from '@/components/MerchForm.astro';
 import WaitlistForm from '@/components/WaitlistForm.astro';
 import { u, uv } from '@/lib/url';
 import { MERCH } from '@/data/merch';
+import { imageSize } from '@/lib/imgsize';
 
 export function getStaticPaths() {
   return MERCH.map((m) => ({ params: { id: m.id }, props: { m } }));
 }
 
 const { m } = Astro.props;
+const mainSize = await imageSize(m.images[0]);
 const more = [...MERCH.filter((x) => x.group === m.group && x.id !== m.id), ...MERCH.filter((x) => x.group !== m.group)].slice(0, 3);
 const steps = [
   ['Заявка', 'Пишете, что хочется: вещь, буквы или слово, цвет, сколько штук.'],
@@ -25,7 +27,7 @@ const steps = [
       <div class="mt-6 grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
         <div data-reveal>
           <div class="relative aspect-[4/5] overflow-hidden rounded-xl2 bg-paper-2">
-            <img id="merch-main" src={uv(m.images[0])} alt={m.title} decoding="async" class="h-full w-full object-cover" />
+            <img id="merch-main" src={uv(m.images[0])} alt={m.title} width={mainSize?.[0]} height={mainSize?.[1]} fetchpriority="high" decoding="async" class="h-full w-full object-cover" />
             {m.handmade && <span class="absolute left-4 top-4 rounded-full bg-accent px-3 py-1 text-sm font-semibold text-white">ручная работа</span>}
           </div>
           {m.images.length > 1 && (

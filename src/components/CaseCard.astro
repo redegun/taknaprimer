@@ -1,18 +1,22 @@
 ---
 import { u } from '@/lib/url';
 import { caseCoverAlt } from '@/lib/lenta';
+import { imageSize } from '@/lib/imgsize';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   entry: CollectionEntry<'cases'>;
   big?: boolean;
+  // карточка первого экрана (#5692): eager — без lazy, high — ещё и с приоритетом загрузки
+  load?: 'lazy' | 'eager' | 'high';
 }
-const { entry, big = false } = Astro.props;
+const { entry, big = false, load = 'lazy' } = Astro.props;
 const d = entry.data;
+const size = await imageSize(d.cover);
 ---
 <a href={u(`/raboty/${entry.id}/`)} class="card group" data-tags={d.tags.join('|')} data-reveal>
   <div class:list={['overflow-hidden bg-paper-2', big ? 'aspect-[4/3]' : 'aspect-square']}>
-    <img src={u(d.cover)} alt={caseCoverAlt(d)} loading="lazy" decoding="async" class="h-full w-full object-cover" />
+    <img src={u(d.cover)} alt={caseCoverAlt(d)} width={size?.[0]} height={size?.[1]} loading={load === 'lazy' ? 'lazy' : 'eager'} fetchpriority={load === 'high' ? 'high' : undefined} decoding="async" class="h-full w-full object-cover" />
   </div>
   <div class="p-5">
     <div class="flex items-baseline justify-between gap-3">

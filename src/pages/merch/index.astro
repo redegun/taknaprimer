@@ -3,6 +3,9 @@ import Layout from '@/layouts/Layout.astro';
 import MerchForm from '@/components/MerchForm.astro';
 import { u, uv } from '@/lib/url';
 import { MERCH, MERCH_GROUPS } from '@/data/merch';
+import { imageSize } from '@/lib/imgsize';
+// размеры главных картинок карточек (#5692)
+const sizes = new Map(await Promise.all(MERCH.map(async (m) => [m.id, await imageSize(m.images[0])] as const)));
 ---
 <Layout title="Вещи из кейсов — можно заказать" description="Худи, свитшоты, футболки, брошь из бисера, значки, стикеры и плакаты из кейсов Татьяны Кочневой («Так, например», taknaprimer). Каждую вещь можно заказать — цена индивидуальная." social={{ label: 'Можно заказать', offer: 'Цена — индивидуально', photos: MERCH.slice(0, 4).map((m) => m.images[0]) }}>
   <section class="py-12 sm:py-16">
@@ -25,10 +28,10 @@ import { MERCH, MERCH_GROUPS } from '@/data/merch';
       </div>
 
       <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="merch-grid">
-        {MERCH.map((m) => (
+        {MERCH.map((m, mi) => (
           <article class="merch-card flex flex-col overflow-hidden rounded-xl2 bg-white ring-1 ring-ink/5" data-group={m.group} data-reveal>
             <a href={u(`/merch/${m.id}/`)} class="group relative block aspect-[4/5] overflow-hidden bg-paper-2">
-              <img src={uv(m.images[0])} alt={m.title} loading="lazy" decoding="async" class="merch-main h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              <img src={uv(m.images[0])} alt={m.title} width={sizes.get(m.id)?.[0]} height={sizes.get(m.id)?.[1]} loading={mi < 3 ? 'eager' : 'lazy'} fetchpriority={mi === 0 ? 'high' : undefined} decoding="async" class="merch-main h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
               {m.handmade && <span class="absolute left-3 top-3 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">ручная работа</span>}
             </a>
             {m.images.length > 1 && (

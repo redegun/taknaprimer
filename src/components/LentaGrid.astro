@@ -24,7 +24,7 @@ const title = page > 1 ? `Лента, страница ${page}` : 'Лента';
         <a href={SITE.channel} target="_blank" rel="noopener" class="btn btn-primary">Подписаться</a>
       </div>
       <div class="mt-10 columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5 [&>*]:break-inside-avoid" data-reveal>
-        {posts.map((p) => <LentaCard entry={p} mode="grid" />)}
+        {posts.map((p, i) => <LentaCard entry={p} mode="grid" priority={i === 0} />)}
       </div>
       {pages > 1 && (
         <nav class="mt-10 flex flex-wrap items-center gap-2" aria-label="Страницы">
